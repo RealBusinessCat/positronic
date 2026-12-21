@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "positronic"
+version = "0.1.0"
+description = "A lightweight, auditable, local-first agent harness for self-hosted OpenAI-compatible LLMs."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "RealBusinessCat" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["llm", "agent", "harness", "llama-cpp", "local-ai", "sqlite-fts5", "memory"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.scripts]
+positronic = "positronic.harness:main"
+positronic-core = "positronic.core_server:main"
+positronic-web = "positronic.ui_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

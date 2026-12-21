@@ -1,0 +1,37 @@
+[Unit]
+Description=Positronic Core API (localhost-only sessions, model, and memory runtime)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=positronic
+Group=positronic
+WorkingDirectory=/opt/positronic
+Environment=PYTHONPATH=/opt/positronic/src
+Environment=AGENT_CONFIG=/etc/positronic/config.json
+Environment=AGENT_DATA_DIR=/var/lib/positronic
+Environment=AGENT_WORK_DIR=/home/positronic/work
+Environment=AGENT_CORE_BIND=127.0.0.1
+Environment=AGENT_CORE_PORT=8098
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -m positronic.core_server
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/positronic /home/positronic/work
+PrivateTmp=yes
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryDenyWriteExecute=yes
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

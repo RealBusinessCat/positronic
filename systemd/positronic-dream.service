@@ -1,0 +1,32 @@
+[Unit]
+Description=Positronic nightly dream consolidation cycle
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=positronic
+Group=positronic
+WorkingDirectory=/var/lib/positronic/dream
+Environment=LLM_BASE_URL=http://127.0.0.1:8080
+Environment=AGENT_DATA_DIR=/var/lib/positronic
+Environment=DREAM_OUT_DIR=/var/lib/positronic/dream
+ExecStart=/usr/bin/python3 /opt/positronic/dream/dream_cycle.py --max-seconds 3600
+Nice=10
+TimeoutStartSec=3900
+UMask=0027
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+# Pass 4 also updates skills and the active-rules sheet. memory/seed and memory/entries stay read-only.
+ReadWritePaths=/var/lib/positronic/dream /var/lib/positronic/skills /var/lib/positronic/memory
+ReadOnlyPaths=/var/lib/positronic/memory/seed /var/lib/positronic/memory/entries
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryDenyWriteExecute=yes
+Environment=PYTHONDONTWRITEBYTECODE=1

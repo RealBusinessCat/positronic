@@ -1,0 +1,9 @@
+# Positronic has ZERO third-party runtime dependencies!
+# It runs on the Python 3.11+ standard library only.
+#
+# Optional OS-level package (Linux) for sandboxed shell tool execution:
+#   sudo apt install bubblewrap
+#
+# Optional development tools (not required to run Positronic):
+#   ruff
+#   pytest

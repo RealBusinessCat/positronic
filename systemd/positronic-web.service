@@ -1,0 +1,35 @@
+[Unit]
+Description=Positronic Web UI runner (unprivileged frontend)
+After=network-online.target positronic-core.service
+Wants=network-online.target positronic-core.service
+
+[Service]
+Type=simple
+User=positronic
+Group=positronic
+WorkingDirectory=/opt/positronic
+Environment=PYTHONPATH=/opt/positronic/src
+Environment=AGENT_DATA_DIR=/var/lib/positronic
+Environment=AGENT_CORE_PORT=8098
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -m positronic.ui_server --ui-dir /opt/positronic/examples/minimal-webui --bind 127.0.0.1 --port 8095
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/positronic
+ProtectHome=yes
+PrivateTmp=yes
+
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryDenyWriteExecute=yes
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

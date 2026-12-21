@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Positronic nightly dream cycle daily at 03:00
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+Persistent=false
+AccuracySec=1min
+Unit=positronic-dream.service
+
+[Install]
+WantedBy=timers.target

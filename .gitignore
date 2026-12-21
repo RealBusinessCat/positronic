@@ -1,0 +1,33 @@
+# Runtime data, memory, transcripts, and local configs
+data/
+work/
+config.json
+.env
+.env.*
+!.env.example
+
+# SQLite databases and WAL files
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+
+# Logs
+*.log
+*.jsonl
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
